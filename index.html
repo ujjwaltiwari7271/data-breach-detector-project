@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LinkShield — Fake Link Detector</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Background Particles -->
+  <div class="bg-grid"></div>
+  <div class="scanline"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🛡</span>
+      <span class="logo-text">Link<span class="accent">Shield</span></span>
+    </div>
+    <nav class="nav-pills">
+      <span class="pill active" onclick="showSection('scanner')">URL Scanner</span>
+      <span class="pill" onclick="showSection('breach')">Breach Intel</span>
+      <span class="pill" onclick="showSection('about')">About</span>
+    </nav>
+    <div class="status-dot"><span class="dot blink"></span> LIVE</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">CYBERSECURITY INTELLIGENCE PLATFORM</div>
+    <h1 class="hero-title">Detect.<span class="accent"> Analyze.</span> Protect.</h1>
+    <p class="hero-sub">Scan any URL across 15+ threat parameters &amp; expose Dark Web breach history in real-time.</p>
+  </section>
+
+  <!-- ===================== SCANNER SECTION ===================== -->
+  <section class="section active" id="scanner">
+    <div class="card glass">
+      <div class="card-header">
+        <span class="card-icon">🔍</span>
+        <h2>URL Threat Scanner</h2>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="urlInput" placeholder="https://example.com" autocomplete="off" spellcheck="false" />
+        <button class="btn-scan" id="scanBtn" onclick="startScan()">
+          <span id="btnText">SCAN NOW</span>
+          <span id="btnLoader" class="hidden">SCANNING...</span>
+        </button>
+      </div>
+      <p class="hint">Try: http://free-iphone-winner.tk or https://google.com</p>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-label" id="progressLabel">Initializing checks...</div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="results hidden" id="results">
+
+        <!-- Verdict Banner -->
+        <div class="verdict-banner" id="verdictBanner">
+          <div class="verdict-icon" id="verdictIcon">⚡</div>
+          <div class="verdict-text">
+            <div class="verdict-label" id="verdictLabel">SCANNING</div>
+            <div class="verdict-url" id="verdictUrl"></div>
+          </div>
+          <div class="risk-score-wrap">
+            <svg class="score-ring" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="32" class="ring-bg"/>
+              <circle cx="40" cy="40" r="32" class="ring-progress" id="ringProgress"
+                      stroke-dasharray="201" stroke-dashoffset="201"/>
+            </svg>
+            <div class="score-number" id="scoreNumber">0</div>
+            <div class="score-label">RISK</div>
+          </div>
+        </div>
+
+        <!-- Detection Grid -->
+        <div class="detection-grid" id="detectionGrid"></div>
+
+        <!-- Threat Summary -->
+        <div class="threat-summary" id="threatSummary"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BREACH SECTION ===================== -->
+  <section class="section hidden" id="breach">
+    <div class="card glass">
+      <div class="card-header">
+        <span class="card-icon">🌑</span>
+        <h2>Dark Web Breach Intelligence</h2>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="breachInput" placeholder="domain.com (e.g. adobe.com)" autocomplete="off"/>
+        <button class="btn-scan" onclick="checkBreach()">CHECK BREACH</button>
+      </div>
+      <p class="hint">Check if a website's data was leaked on the Dark Web.</p>
+
+      <div id="breachResults" class="breach-results hidden"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT SECTION ===================== -->
+  <section class="section hidden" id="about">
+    <div class="about-grid">
+      <div class="card glass about-card">
+        <div class="about-icon">🛡</div>
+        <h3>What is LinkShield?</h3>
+        <p>LinkShield is a browser-based cybersecurity tool that scans URLs for phishing, malware, and fake link indicators using 15+ detection parameters with a Risk Score of 0–100.</p>
+      </div>
+      <div class="card glass about-card">
+        <div class="about-icon">🔬</div>
+        <h3>15+ Detection Checks</h3>
+        <p>HTTPS validation, domain age, IP-based URLs, suspicious keywords, redirect patterns, special character abuse, URL length, TLD analysis, and more.</p>
+      </div>
+      <div class="card glass about-card">
+        <div class="about-icon">🌑</div>
+        <h3>Dark Web Intel</h3>
+        <p>Powered by HaveIBeenPwned API to reveal how many times a website's user data was exposed, when it happened, and what data types were leaked.</p>
+      </div>
+      <div class="card glass about-card">
+        <div class="about-icon">⚡</div>
+        <h3>Instant &amp; Free</h3>
+        <p>No installation required. 100% browser-based. Free for all internet users. Built for non-technical users to stay safe online.</p>
+      </div>
+    </div>
+
+    <div class="card glass tech-card">
+      <h3>🧰 Technology Stack</h3>
+      <div class="tech-table">
+        <div class="tech-row header-row">
+          <span>Technology</span><span>Purpose</span>
+        </div>
+        <div class="tech-row"><span>HTML5 / CSS3</span><span>Frontend UI — cyberpunk dark theme</span></div>
+        <div class="tech-row"><span>JavaScript (ES6+)</span><span>URL analysis, risk scoring, interactive UI</span></div>
+        <div class="tech-row"><span>Regular Expressions</span><span>URL pattern matching &amp; threat detection</span></div>
+        <div class="tech-row"><span>HaveIBeenPwned API</span><span>Dark Web breach data for domains</span></div>
+        <div class="tech-row"><span>Data Science Logic</span><span>Breach pattern analysis &amp; risk modeling</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>LinkShield &copy; 2025 &nbsp;|&nbsp; B.Sc. IT / CS Final Year Project &nbsp;|&nbsp; Built with ⚡ for Cybersecurity Awareness</p>
+  </footer>
+
+  <script src="js/scanner.js"></script>
+  <script src="js/breach.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
